@@ -17,13 +17,15 @@ All of a team's cards are dealt into five-card hands automatically: the best pos
 
 ## Running an event
 
-Everything a new event changes lives in `js/config.js` and a Google Sheet with three tabs, each published to the web (File > Share > Publish to web, then copy each tab's "Web page" link into `EVENT.sheets`):
+Everything a new event changes lives in `js/config.js` and a Google Sheet. Start from `sheet-template/card-sharks-sheet-template.xlsx` (File > Import into Google Sheets): it has the sample deck, dropdowns for dealing cards, a Check column that catches typos and repeats, and a **Read me** tab with the full host guide. Rebuild it with `python sheet-template/build_template.py` (needs `pip install openpyxl`); it reads the sample deck from `js/demo.js`.
+
+The sheet has three tabs, each published to the web (File > Share > Publish to web, then copy each tab's "Web page" link into `EVENT.sheets`). Nothing in it is secret: the site does all the scoring.
 
 | Tab | Columns |
 |---|---|
-| **Teams** | Team, Captain, Members (comma-separated) |
-| **Deck** | Card, Task, Details, Icon |
-| **Dealer Log** | Time, Team, Card, Player, Drop |
+| **Teams** | Team, Captain, Members (comma-separated), plus Cards held and Card points for the host |
+| **Deck** | Card, Task, Details, Icon, plus Points and a "held" column per team |
+| **Dealer Log** | Time, Team, Card, Player, Drop, plus Task and Check for the host |
 
 - **Card** accepts `A♠`, `10h`, `QD`, `T of clubs`, `Joker 1`, `Joker 2` and so on. Leave a card out of the Deck tab and its slot on the board stays empty.
 - **Icon** is an OSRS Wiki image name without `.png` (for example `Tanzanite fang`), or a full image URL. Wiki names load the copy in `assets/icons` first (saved as `Tanzanite_fang.png`) and fall back to the wiki.
