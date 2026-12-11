@@ -184,10 +184,10 @@ button.link { font: inherit; color: var(--gold); background: none; border: 0; pa
 .mini-row i.none { visibility: hidden; }
 
 /* ------------------------------------------------------------ the deck */
-.deck-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.deck-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
 @media (max-width: 1100px) { .deck-layout { grid-template-columns: minmax(0, 1fr); } }
 .board-panel { overflow-x: auto; padding: 10px; }
-.board { display: grid; grid-template-columns: 74px repeat(13, minmax(64px, 1fr)); gap: 6px 5px; min-width: 980px; }
+.board { display: grid; grid-template-columns: 66px repeat(13, minmax(56px, 1fr)); gap: 6px 5px; min-width: 860px; }
 .board .rank-head { text-align: center; color: var(--muted); font: 700 18px RuneScape, sans-serif; }
 .suit-head { position: sticky; left: 0; z-index: 2; background-color: #2a2319 !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; padding: 4px 2px;
   background: rgba(0, 0, 0, .28); border: 1px solid #3c3223; color: #e9e2cc; }
@@ -249,6 +249,8 @@ table.log tr.repeat td { opacity: .6; }
 .rankings li { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; align-items: center; gap: 12px; margin: 0 !important; padding: 6px 10px; background: rgba(0, 0, 0, .22); }
 .rankings .hand-cards { gap: 3px; flex-wrap: nowrap; }
 .rankings .chips { font-size: 22px; }
+.articles h3.sub { display: flex; align-items: center; gap: 8px; font-size: 22px; margin: 16px 0 8px; }
+.articles h3.sub img { width: 24px; height: 24px; object-fit: contain; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; color: var(--gold); }
