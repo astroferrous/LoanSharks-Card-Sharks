@@ -39,7 +39,8 @@ function render() {
       h('aside', { class: 'panel detail' }, card ? detail(card, teams, claims) : h('div', { class: 'detail-empty' },
         cardBack(),
         h('p', {}, 'Pick a card to see its task and who holds it.'),
-        h('p', { class: 'muted' }, 'Rank is difficulty: a 2 is a quick drop, an Ace is a big flex. Each team can be dealt each card once.')))),
+        h('p', { class: 'muted' }, 'Rank is difficulty: a 2 is a quick drop, an Ace is a big flex. Each team can be dealt each card once, and the first team to get it earns +' + EVENT.firstBonus + '.'),
+        h('p', { class: 'muted' }, 'A gold ring on a dot marks the team that got the card first.')))),
   );
 }
 
@@ -59,7 +60,11 @@ function slot(card, teams, focus) {
   },
     playingCard(card, { title: cardText(card) + ': ' + card.task }),
     h('span', { class: 'task' }, card.task),
-    h('span', { class: 'dots' }, teams.map(t => h('i', { class: holders.includes(t) ? 'on' : '', style: teamStyle(t), title: t.name + (holders.includes(t) ? ' holds it' : '') }))));
+    h('span', { class: 'dots' }, teams.map(t => {
+      const first = card.firstClaim?.team === t;
+      return h('i', { class: (holders.includes(t) ? 'on' : '') + (first ? ' first' : ''), style: teamStyle(t),
+        title: t.name + (first ? ' got it first' : holders.includes(t) ? ' holds it' : '') });
+    })));
 }
 
 function detail(card, teams, claims) {
@@ -72,7 +77,8 @@ function detail(card, teams, claims) {
       const claim = team.claims.get(card.id);
       return h('li', { style: teamStyle(team), class: claim ? 'on' : '' },
         teamName(team),
-        claim ? h('span', {}, claim.player || 'Dealt', claim.drop ? ' · ' + claim.drop : '', claim.time ? h('small', {}, claim.time) : '')
+        claim ? h('span', {}, claim.player || 'Dealt', claim.drop ? ' · ' + claim.drop : '',
+          claim.first ? h('b', { class: 'first-badge' }, ' First! +' + EVENT.firstBonus) : '', claim.time ? h('small', {}, claim.time) : '')
           : h('span', { class: 'muted' }, 'Not yet'));
     })),
     h('button', { type: 'button', class: 'link', onclick: () => { selected = null; render(); } }, 'Close'));

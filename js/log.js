@@ -29,7 +29,8 @@ function render() {
           h('td', { class: 'when' }, claim.time),
           h('td', {}, teamName(claim.team)),
           h('td', {}, playingCard(claim.card, { size: 'xs' })),
-          h('td', { class: 'task-cell' }, iconImg(claim.card.icon), claim.card.task, claim.repeat ? h('small', { class: 'repeat-note' }, 'Already held: deals nothing') : ''),
+          h('td', { class: 'task-cell' }, iconImg(claim.card.icon), claim.card.task, claim.first ? h('b', { class: 'first-badge' }, ' First! +' + EVENT.firstBonus) : '',
+            claim.repeat ? h('small', { class: 'repeat-note' }, 'Already held: deals nothing') : ''),
           h('td', {}, claim.player),
           h('td', {}, claim.drop))))))
         : h('p', { class: 'empty' }, claims.length ? 'No cards match this filter.' : 'No cards dealt yet.')),

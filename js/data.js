@@ -94,7 +94,11 @@ function buildGame(raw) {
     const card = parsed && deck.get(parsed.id);
     if (!team || !card) continue;
     const claim = { ...row, number: claims.length + 1, team, card, repeat: team.claims.has(card.id) };
-    if (!claim.repeat) team.claims.set(card.id, claim);
+    if (!claim.repeat) {
+      team.claims.set(card.id, claim);
+      // The first team dealt a card earns the first-to-the-card bonus.
+      if (!card.firstClaim) { card.firstClaim = claim; claim.first = true; }
+    }
     claims.push(claim);
   }
   for (const team of teams) {
@@ -103,23 +107,28 @@ function buildGame(raw) {
     team.jokers = held.length - team.cards.length;
     Object.assign(team, dealHands(team.cards, team.jokers));
     team.cardPoints = held.reduce((sum, c) => sum + cardPoints(c), 0);
-    team.points = team.cardPoints + team.bonus;
+    team.firsts = [...team.claims.values()].filter(c => c.first).length;
+    team.firstPoints = team.firsts * EVENT.firstBonus;
+    team.points = team.cardPoints + team.bonus + team.firstPoints;
     team.best = team.hands[0] || null;
     team.held = held.length;
+    // Every new card raises the score, so a team's score was reached by its latest card.
+    team.reachedAt = held.length ? Math.max(...[...team.claims.values()].map(c => c.number)) : Infinity;
   }
+  // Ties go to the better top hand, then to the team that reached its score first.
   const standings = teams.slice().sort((a, b) =>
-    b.points - a.points || compareHands(b.best, a.best) || b.held - a.held || a.index - b.index);
+    b.points - a.points || compareHands(b.best, a.best) || a.reachedAt - b.reachedAt || a.index - b.index);
   standings.forEach((team, i) => { team.place = i + 1; });
   return { teams, deck, claims, standings, leader: standings[0].points ? standings[0] : null };
 }
 
-// The unclaimed cards that would add the most points to a team's score right now.
+// The unclaimed cards that would add the most points to a team's score right now (first-to-the-card bonus included).
 function bestOuts(team, deck, limit = 3) {
   const outs = [];
   for (const card of deck.values()) {
     if (team.claims.has(card.id)) continue;
     const dealt = card.joker ? dealHands(team.cards, team.jokers + 1) : dealHands([...team.cards, card], team.jokers);
-    const gain = cardPoints(card) + dealt.bonus - team.bonus;
+    const gain = cardPoints(card) + dealt.bonus - team.bonus + (card.firstClaim ? 0 : EVENT.firstBonus);
     if (gain > 0) outs.push({ card, gain, top: dealt.hands[0] });
   }
   return outs.sort((a, b) => b.gain - a.gain || (a.card.rank || 0) - (b.card.rank || 0)).slice(0, limit);

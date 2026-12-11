@@ -35,6 +35,8 @@ const EVENT = {
   // Scoring: every card a team holds is worth its rank (2 = 2 … 10 = 10, J = 11, Q = 12, K = 13, A = 14),
   // a joker is worth jokerPoints, and every poker hand the dealer makes from the team's cards adds its bonus.
   jokerPoints: 15,
+  // Bonus for the first team to be dealt each card. Rows on the Dealer Log count in order, top to bottom.
+  firstBonus: 5,
   // Bonus for each kind of hand. A hand is always five cards; high card earns no bonus.
   bonus: {
     "Pair": 2,

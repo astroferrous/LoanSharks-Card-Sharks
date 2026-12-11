@@ -31,10 +31,10 @@ function standingsPanel(standings) {
     h('h2', {}, 'Chip count'),
     h('ol', {}, standings.map(team => h('li', { style: teamStyle(team), class: team.place === 1 && team.points ? 'leading' : '' },
       h('span', { class: 'place' }, ordinal(team.place)),
-      h('span', {}, teamName(team), h('small', {}, team.held + ' cards · ' + team.hands.length + (team.hands.length === 1 ? ' hand' : ' hands') + ' · ' + team.cardPoints + ' + ' + team.bonus + ' bonus')),
+      h('span', {}, teamName(team), h('small', {}, team.held + ' cards · ' + team.hands.length + (team.hands.length === 1 ? ' hand' : ' hands') + ' · ' + team.firsts + ' first')),
       h('span', { class: 'best' }, team.best ? [handCards(team.best, 'xs'), h('span', {}, team.best.label)] : h('span', { class: 'muted' }, 'No hand yet')),
       h('span', { class: 'chips' }, img('assets/images/coins-icon.png', '', 'pixel'), team.points)))),
-    h('p', { class: 'note' }, 'Ties go to the better top hand, then to the team holding more cards.'));
+    h('p', { class: 'note' }, 'Ties go to the better top hand, then to the team that reached its score first.'));
 }
 
 function teamPanel(team, deck) {
@@ -46,7 +46,7 @@ function teamPanel(team, deck) {
         h('div', { class: 'captain' }, 'Captain ', h('b', {}, team.captain || 'TBD'))),
       h('div', { class: 'score' },
         h('div', { class: 'count' }, img('assets/images/coins-icon.png', '', 'pixel'), team.points),
-        h('small', {}, team.cardPoints + ' from cards + ' + team.bonus + ' hand bonus'))),
+        h('small', {}, team.cardPoints + ' cards + ' + team.bonus + ' hands + ' + team.firstPoints + ' first'))),
     team.hands.length ? h('ol', { class: 'hands' }, team.hands.map(hand => h('li', {},
       handCards(hand),
       h('div', { class: 'hand-name' }, h('b', {}, hand.label), h('span', { class: 'gain', title: 'Hand bonus' }, '+' + hand.bonus)))))
@@ -59,7 +59,7 @@ function teamPanel(team, deck) {
       h('h3', {}, 'Best outs'),
       h('ul', {}, outs.map(out => h('li', { title: 'Claiming this card would make the top hand: ' + (out.top?.label || '') },
         playingCard(out.card, { size: 'xs' }),
-        h('span', {}, out.card.task),
+        h('span', {}, out.card.task, out.card.firstClaim ? '' : h('small', { class: 'first-tag', title: 'Nobody holds it yet: the first team earns +' + EVENT.firstBonus }, 'first')),
         h('b', { class: 'gain' }, '+' + out.gain))))) : '',
     miniMap(team, deck));
 }
